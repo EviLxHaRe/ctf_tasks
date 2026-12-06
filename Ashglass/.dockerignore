@@ -1,0 +1,8 @@
+*
+!requirements.txt
+!start.sh
+!archive/
+!archive/**
+**/__pycache__/
+**/*.pyc
+**/.DS_Store

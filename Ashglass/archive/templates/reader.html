@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}{% if article %}{{ article.title }}{% else %}Окружение процесса{% endif %}{% endblock %}
+{% block content %}
+<a class="back" href="{% url 'catalog' %}">← В каталог</a>
+{% if article %}
+<article class="manuscript">
+  <header class="reader-head"><img src="{% url 'cover' article.slug %}" alt=""><div>
+    <code>{{ article.filename }}</code><h1>{{ article.title }}</h1><p class="lead">{{ article.summary }}</p>
+  </div></header>
+  <div class="prose">{{ body|safe }}</div>
+</article>
+{% else %}
+<article class="manuscript"><code>{{ filename }}</code><h1>Окружение процесса</h1><pre class="flag"><code>FLAG={{ receipt }}</code></pre></article>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="mast">
+  <img src="{% url 'cover' 'ashglass' %}" alt="" fetchpriority="high">
+  <div><h1>Каталог<br>райтапов<span>.</span></h1><p>Цифровые улики из коллекции EviLxHaRe.</p></div>
+</section>
+<section class="entries" aria-label="Райтапы">
+  {% for a in articles %}
+  <a class="entry" href="{% url 'reader' %}?file={{ a.filename|urlencode }}">
+    <img src="{% url 'cover' a.slug %}" width="98" height="98" alt="" loading="lazy">
+    <div><h2>{{ a.title }}</h2><p>{{ a.summary }}</p></div>
+    <span class="arrow" aria-hidden="true">↗</span>
+  </a>
+  {% endfor %}
+</section>
+{% endblock %}

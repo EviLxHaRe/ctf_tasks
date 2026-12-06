@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}{% if signup %}Регистрация{% else %}Вход{% endif %}{% endblock %}
+{% block content %}
+<section class="gate">
+<div class="cover"><img src="{% url 'cover' 'ashglass' %}" alt=""><div class="cover-type">Ashglass<span>.</span></div></div>
+<div class="login-panel"><h1>{% if signup %}Стать читателем{% else %}Вход в архив{% endif %}</h1>
+<p class="intro">{% if signup %}Создайте аккаунт, чтобы открыть коллекцию райтапов.{% else %}Войдите, чтобы открыть каталог и читальный зал.{% endif %}</p>
+<form class="fields" method="post">{% csrf_token %}
+<label for="nick">Имя читателя</label><input id="nick" name="name" type="text" autocomplete="username" maxlength="32" required value="{{ name }}"{% if signup %} aria-describedby="name-help"{% endif %}>
+{% if signup %}<small id="name-help">3–32 символа. Латиница, цифры, дефис и подчёркивание.</small>{% endif %}
+<label for="pwd">Пароль</label><input id="pwd" name="password" type="password" maxlength="128" required {% if signup %}minlength="10" aria-describedby="pwd-help" autocomplete="new-password"{% else %}autocomplete="current-password"{% endif %}>
+{% if signup %}<small id="pwd-help">От 10 символов.</small>{% endif %}
+{% if error %}<p role="alert" class="error">{{ error }}</p>{% endif %}
+<button class="primary">{% if signup %}Создать аккаунт{% else %}Войти{% endif %}</button></form>
+<p class="switch">{% if signup %}Уже есть аккаунт? <a href="{% url 'login' %}">Войти</a>{% else %}Впервые здесь? <a href="{% url 'signup' %}">Зарегистрироваться</a>{% endif %}</p></div></section>
+{% endblock %}

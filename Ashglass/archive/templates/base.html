@@ -1,0 +1,9 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}Каталог{% endblock %} · Ashglass</title><link rel="stylesheet" href="{% url 'stylesheet' %}"></head>
+<body><a class="skip" href="#main">К содержанию</a>
+<header><div class="top"><a class="brand" href="{% url 'catalog' %}"><i aria-hidden="true"></i>Ashglass</a>
+{% if user.is_authenticated %}<nav aria-label="Разделы"><a href="{% url 'catalog' %}">Каталог</a></nav>
+<form class="exit" action="{% url 'logout' %}" method="post">{% csrf_token %}<button>Выйти</button></form>
+{% else %}<span class="byline">Архив CTF-райтапов</span>{% endif %}</div></header>
+<main id="main">{% block content %}{% endblock %}</main></body></html>
